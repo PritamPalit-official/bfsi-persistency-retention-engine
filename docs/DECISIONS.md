@@ -1,0 +1,5 @@
+# Methodological Decisions & Domain Assumptions
+
+1. **Synthetic Calibration Transparency:** Public Indian life/health policy billing cycle feeds with E-Mandate flags and agent callback timestamps are proprietary. `retkit/simulate.py` generates a 12,000-policy Star Schema calibrated around realistic Indian BFSI patterns (13th-month & 25th-month IRDAI renewal hurdles, lower lapse under E-Mandate autopay, and grace-period slippage signals).
+2. **Leakage Prevention:** All predictive features in `v_early_warning_signals` aggregate strictly from completed non-lapsed cycles (`WHERE b.paid_status <> 'LAPSED'`) prior to terminal status, evaluated on a stratified 75/25 holdout split.
+3. **Capacity-Constrained Retention ROI:** Instead of sorting agents strictly by `lapse_prob` (which floods queues with low-ticket policies) or `annual_premium` alone (which calls safe VIPs who will renew regardless), outreach ranks strictly by `Expected Net ROI = P(lapse) * Annual_Premium * NPV_Margin(0.22) * Save_Lift(0.28) - Call_Cost(INR 180)`.
