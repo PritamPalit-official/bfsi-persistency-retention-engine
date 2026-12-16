@@ -9,6 +9,8 @@
 
 End-to-end Insurance / BFSI retention intelligence system tracking **12,000 policies across 227,663 billing cycles** using DuckDB cohort SQL views, Kaplan-Meier survival curves, leak-free lapse risk modeling, and capacity-constrained retention ROI optimization.
 
+
+**Live Streamlit App:** [https://pritampalit-official-bfsi-persistency-retention-engi-app-4ys9hz.streamlit.app/](https://pritampalit-official-bfsi-persistency-retention-engi-app-4ys9hz.streamlit.app/)
 </div>
 
 ---
